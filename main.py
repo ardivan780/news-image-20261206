@@ -1,28 +1,25 @@
-"""Entrypoint: copy the pre-rendered front page to the output directory.
+#!/usr/bin/env python3
+"""Entry point for news-image-20261206 (rev3).
 
-The image is rendered at build time by draw_image.py; this script only
-copies the finished file, so every run produces byte-identical output.
-Standard library only.
+Copies the pre-rendered news.png (next to this file) to the output
+directory as entry.png. Standard library only; never runs other
+programs and never writes into the repository.
 """
-
 import os
 import shutil
-
-HERE = os.path.dirname(os.path.abspath(__file__))
+import sys
 
 
 def main():
-    src = os.path.join(HERE, "news.png")
-    outdir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(outdir, exist_ok=True)
-    dst = os.path.join(outdir, "entry.png")
+    here = os.path.dirname(os.path.abspath(__file__))
+    src = os.path.join(here, "news.png")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    dst = os.path.join(out_dir, "entry.png")
     shutil.copyfile(src, dst)
-    got = os.path.getsize(dst)
-    want = os.path.getsize(src)
-    if got != want:
-        raise SystemExit("copy mismatch: %d bytes, expected %d" % (got, want))
-    print("wrote %s (%d bytes)" % (dst, got))
+    print("wrote", dst)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
